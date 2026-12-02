@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spectre.Console" Version="0.57.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hospital_Application\Hospital_Application.csproj" />
+    <ProjectReference Include="..\Hospital_Domain\Hospital_Domain.csproj" />
+    <ProjectReference Include="..\Hospital_Infrastructure\Hospital_Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

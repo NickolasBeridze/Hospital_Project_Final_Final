@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Hospital_Application/Hospital_Application.csproj" Id="0c53e1a3-d564-47b5-862d-1cd831e0d7d3" />
+  <Project Path="Hospital_Domain/Hospital_Domain.csproj" Id="b032cc71-4d23-41ae-975a-3b3cc92d8d2d" />
+  <Project Path="Hospital_Infrastructure/Hospital_Infrastructure.csproj" Id="3e863801-e60d-4f24-b30a-d5542a640379" />
+  <Project Path="Hospital_UI/Hospital_UI.csproj" />
+</Solution>
