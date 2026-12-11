@@ -3,7 +3,7 @@ using Hospital_Project.Models;
 
 namespace Hospital_Project.Mappers
 {
-    // Turns models into DTOs.
+
     public static class Mapper
     {
         public static PatientDto ToDto(Patient patient) => new()

@@ -2,7 +2,6 @@ using Hospital_Project.Enums;
 
 namespace Hospital_Project.DTOs
 {
-    // What the UI may show about a doctor (no password).
     public class DoctorDto
     {
         public int Id { get; set; }

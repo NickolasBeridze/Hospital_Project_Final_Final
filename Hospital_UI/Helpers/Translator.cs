@@ -6,7 +6,6 @@ namespace Hospital_Project.Helpers
     {
         public static string CurrentLanguage = "English";
 
-        // lets the class libraries use this translator (see Localization in Hospital_Domain)
         static Translator()
         {
             Localization.Translate = T;
@@ -252,7 +251,26 @@ namespace Hospital_Project.Helpers
             ["and"] = "და",
             ["hours"] = "საათი",
             ["hours."] = "საათი.",
-            ["seconds."] = "წამი."
+            ["seconds."] = "წამი.",
+            ["Change User Role"] = "მომხმარებლის როლის შეცვლა",
+            ["Years of experience:"] = "სამუშაო გამოცდილება (წლები):",
+            ["Change the role of this patient to doctor?"] = "გსურთ ამ პაციენტის ექიმად გადაყვანა?",
+            ["New doctor added:"] = "ახალი ექიმი დაემატა:",
+            ["This patient has active appointments."] = "ამ პაციენტს აქვს აქტიური ვიზიტები.",
+            ["This patient has an unpaid bill."] = "ამ პაციენტს აქვს გადაუხდელი ანგარიში.",
+            ["Years of experience must be between 0 and"] = "სამუშაო გამოცდილება უნდა იყოს 0-სა და ამ რიცხვს შორის:",
+            ["Verification code:"] = "დამადასტურებელი კოდი:",
+            ["A verification code was sent to:"] = "დამადასტურებელი კოდი გაიგზავნა მისამართზე:",
+            ["Hospital verification code"] = "საავადმყოფოს დამადასტურებელი კოდი",
+            ["Your verification code is:"] = "თქვენი დამადასტურებელი კოდია:",
+            ["The code is valid for"] = "კოდი მოქმედია",
+            ["minutes."] = "წუთი.",
+            ["Invalid verification code."] = "არასწორი დამადასტურებელი კოდი.",
+            ["No verification code was requested for this email."] = "ამ ელ. ფოსტაზე დამადასტურებელი კოდი არ მოთხოვნილა.",
+            ["The verification code has expired. Please register again."] = "დამადასტურებელი კოდის ვადა ამოიწურა. გთხოვთ, თავიდან დარეგისტრირდეთ.",
+            ["Too many wrong codes. Please register again."] = "ძალიან ბევრი არასწორი კოდი. გთხოვთ, თავიდან დარეგისტრირდეთ.",
+            ["Email sending is not configured. Put the app password in Data_Files/mail_password.txt."] = "ელ. ფოსტის გაგზავნა არ არის გამართული. ჩაწერეთ აპლიკაციის პაროლი Data_Files/mail_password.txt ფაილში.",
+            ["The verification email could not be sent. Check the email address and the internet connection."] = "დამადასტურებელი წერილის გაგზავნა ვერ მოხერხდა. შეამოწმეთ ელ. ფოსტა და ინტერნეტ კავშირი."
         };
 
         public static string T(string text)

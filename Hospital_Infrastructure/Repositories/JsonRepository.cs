@@ -5,7 +5,6 @@ using System.Text.Json;
 
 namespace Hospital_Project.Repositories
 {
-    // Base class: stores a list of items in one JSON file.
     public abstract class JsonRepository<TItem> : IRepository<TItem>
     {
         private readonly string path;

@@ -13,7 +13,6 @@ namespace Hospital_Project.Services
         public static string FormatTime(DateTime when)
             => when.ToString(TimeFormat, CultureInfo.InvariantCulture);
 
-        // ---------- date checks ----------
 
         public static string? CheckDate(DateTime when)
         {
@@ -34,7 +33,6 @@ namespace Hospital_Project.Services
                 throw new Exception_Class(error);
         }
 
-        // ---------- double booking ----------
 
         private static bool Overlaps(DateTime start, DateTime end, DateTime otherStart, decimal otherHours)
         {
@@ -82,7 +80,6 @@ namespace Hospital_Project.Services
             }
         }
 
-        // ---------- status changes ----------
 
         public static List<AppointmentStatus> GetAllowedNext(AppointmentStatus status) => status switch
         {
@@ -99,7 +96,6 @@ namespace Hospital_Project.Services
             appointment.Status = newStatus;
         }
 
-        // ---------- rows and history ----------
 
         public static List<AppointmentRow> GetRows(List<Patient> patients, Predicate<AppointmentInfo> match)
         {
@@ -129,7 +125,6 @@ namespace Hospital_Project.Services
             };
         }
 
-        // ---------- cancel ----------
 
         public static async Task CancelAsync(Patient patient, AppointmentInfo appointment, List<Patient> patients)
         {
@@ -167,7 +162,6 @@ namespace Hospital_Project.Services
                 }
                 catch
                 {
-                    // the original error is the one that matters
                 }
 
                 throw;

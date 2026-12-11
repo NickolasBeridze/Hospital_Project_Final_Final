@@ -2,7 +2,6 @@ using Hospital_Project.Models;
 
 namespace Hospital_Project.Interfaces
 {
-    // Admin and doctors are created in code; only their balances and passwords are stored.
     public interface IStaffRepository
     {
         Task LoadBalancesAsync(List<Doctor> doctors);
@@ -12,5 +11,7 @@ namespace Hospital_Project.Interfaces
         Task LoadPasswordsAsync(Admin admin, List<Doctor> doctors);
 
         Task SavePasswordsAsync(Admin admin, List<Doctor> doctors);
+        Task<List<Doctor>> LoadAddedDoctorsAsync();
+        Task SaveAddedDoctorsAsync(List<Doctor> doctors);
     }
 }

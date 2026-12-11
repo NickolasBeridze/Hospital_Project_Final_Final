@@ -2,7 +2,6 @@ using Hospital_Project.Enums;
 
 namespace Hospital_Project.Models
 {
-    // An active appointment stored inside a patient.
     public class AppointmentInfo
     {
         public int DoctorId { get; set; }

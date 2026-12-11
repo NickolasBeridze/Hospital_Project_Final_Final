@@ -2,7 +2,6 @@ using Hospital_Project.Enums;
 
 namespace Hospital_Project.Models
 {
-    // A record in the appointment history (paid or cancelled appointments).
     public class Appointment
     {
         public int PatientId { get; set; }

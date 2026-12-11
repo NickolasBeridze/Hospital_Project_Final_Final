@@ -2,7 +2,7 @@ using Hospital_Project.Enums;
 
 namespace Hospital_Project.DTOs
 {
-    // One row of an active-appointments table.
+
     public class AppointmentDto
     {
         public string PatientName { get; set; } = string.Empty;

@@ -41,7 +41,11 @@ namespace Hospital_Project.Menus
 
             Dictionary<string, Func<Task>> steps = new()
             {
-                [T("Loading doctors...")] = () => DataService.LoadDoctorBalancesAsync(doctors),
+                [T("Loading doctors...")] = async () =>
+                {
+                    doctors.AddRange(await DataService.LoadAddedDoctorsAsync());
+                    await DataService.LoadDoctorBalancesAsync(doctors);
+                },
                 [T("Loading account security...")] = () => DataService.LoadStaffPasswordsAsync(admin, doctors),
                 [T("Loading patient records...")] = async () => { await DataService.LoadPatientsAsync(); },
                 [T("Loading appointments...")] = async () => { await DataService.LoadHistoryAsync(); }
@@ -161,6 +165,10 @@ namespace Hospital_Project.Menus
             if (users.Any(u => u.Id == newId))
                 throw Exception_Class.Duplicate_Id(newId);
 
+            await VerificationService.SendCodeAsync(email);
+            AnsiConsole.MarkupLine($"[grey]{Markup.Escape(T("A verification code was sent to:"))} {Markup.Escape(email)}[/]");
+            ConfirmEmail(email);
+
             Patient user = new()
             {
                 Id = newId,
@@ -180,6 +188,27 @@ namespace Hospital_Project.Menus
                     .RoundedBorder());
 
             AnsiConsole.MarkupLine($"[grey]{T("Your Patient ID:")} [white]{newId}[/][/]");
+        }
+
+        private static void ConfirmEmail(string email)
+        {
+            while (true)
+            {
+                string code = ConsoleUI.AskText(T("Verification code:"));
+
+                try
+                {
+                    VerificationService.Verify(email, code);
+                    return;
+                }
+                catch (Exception_Class ex)
+                {
+                    if (!VerificationService.IsPending(email))
+                        throw;
+
+                    ConsoleUI.ShowError(ex.Message);
+                }
+            }
         }
 
         private async Task LoginAsync()

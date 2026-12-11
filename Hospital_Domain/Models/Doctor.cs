@@ -4,6 +4,8 @@ namespace Hospital_Project.Models
 {
     public abstract class Doctor : User
     {
+        public const int LastBuiltInId = 7;
+
         protected Doctor(int id, string fullName, string email, string pn,
             string password, Doctor_ENUMS specialize, int expertise)
         {

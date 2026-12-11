@@ -1,3 +1,4 @@
+using Hospital_Project.Enums;
 using Hospital_Project.Helpers;
 using Hospital_Project.Interfaces;
 using Hospital_Project.Models;
@@ -14,7 +15,71 @@ namespace Hospital_Project.Repositories
             public Dictionary<int, string> DoctorPasswords { get; set; } = new();
         }
 
-        // ---------- doctor balances ----------
+        internal class DoctorRecord
+        {
+            public int Id { get; set; }
+            public string FullName { get; set; } = string.Empty;
+            public string Email { get; set; } = string.Empty;
+            public string PN { get; set; } = string.Empty;
+            public string Password { get; set; } = string.Empty;
+            public Doctor_ENUMS Specialize { get; set; }
+            public int Expertise { get; set; }
+        }
+
+        public async Task<List<Doctor>> LoadAddedDoctorsAsync()
+        {
+            string? content = await FileService.ReadAsync(FileService.AddedDoctorsPath);
+            List<Doctor> result = new();
+
+            if (string.IsNullOrWhiteSpace(content))
+                return result;
+
+            try
+            {
+                List<DoctorRecord>? records = JsonHelper.Deserialize<List<DoctorRecord>>(content);
+
+                if (records is null)
+                    return result;
+
+                foreach (DoctorRecord record in records)
+                {
+                    if (record.Id <= Doctor.LastBuiltInId
+                        || string.IsNullOrWhiteSpace(record.Email)
+                        || result.Any(d => d.Id == record.Id
+                            || d.Email.Equals(record.Email, StringComparison.OrdinalIgnoreCase)))
+                        continue;
+
+                    result.Add(new StaffDoctor(record.Id, record.FullName, record.Email, record.PN,
+                        record.Password, record.Specialize, record.Expertise));
+                }
+            }
+            catch (JsonException)
+            {
+                DataService.HandleDamagedFile(FileService.AddedDoctorsPath);
+            }
+
+            return result;
+        }
+
+        public async Task SaveAddedDoctorsAsync(List<Doctor> doctors)
+        {
+            List<DoctorRecord> records = doctors
+                .Where(d => d.Id > Doctor.LastBuiltInId)
+                .Select(d => new DoctorRecord
+                {
+                    Id = d.Id,
+                    FullName = d.FullName,
+                    Email = d.Email,
+                    PN = d.PN,
+                    Password = d.Password,
+                    Specialize = d.Specialize,
+                    Expertise = d.Expertise
+                })
+                .ToList();
+
+            await FileService.WriteAsync(FileService.AddedDoctorsPath, JsonHelper.Serialize(records));
+        }
+
 
         public async Task LoadBalancesAsync(List<Doctor> doctors)
         {
@@ -48,7 +113,6 @@ namespace Hospital_Project.Repositories
             await FileService.WriteAsync(FileService.DoctorsPath, JsonHelper.Serialize(balances));
         }
 
-        // ---------- admin + doctor passwords ----------
 
         public async Task LoadPasswordsAsync(Admin admin, List<Doctor> doctors)
         {

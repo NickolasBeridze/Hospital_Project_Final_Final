@@ -25,7 +25,7 @@ namespace Hospital_Project.Menus
                 string choice = AnsiConsole.Prompt(
                     new SelectionPrompt<string>()
                         .Title($"[yellow]{T("Admin Menu")}[/]")
-                        .PageSize(14)
+                        .PageSize(15)
                         .WrapAround()
                         .AddChoices(
                             T("View All Patients"),
@@ -39,6 +39,7 @@ namespace Hospital_Project.Menus
                             T("View All Appointments"),
                             T("Hospital Statistics"),
                             T("Backup Data"),
+                            T("Change User Role"),
                             T("Change Password"),
                             T("Logout")));
 
@@ -93,6 +94,9 @@ namespace Hospital_Project.Menus
                             ConsoleUI.ShowSuccess($"{T("Backup saved to:")} {folder}");
                             break;
 
+                        case var c when c == T("Change User Role"):
+                            await ChangeUserRoleAsync(patients, doctors);
+                            break;
                         case var c when c == T("Change Password"):
                             await ConsoleUI.ChangePasswordAsync(
                                 admin,
@@ -106,6 +110,38 @@ namespace Hospital_Project.Menus
                     }
                 });
             }
+        }
+
+        private static async Task ChangeUserRoleAsync(List<Patient> patients, List<Doctor> doctors)
+        {
+            if (patients.Count == 0)
+            {
+                AnsiConsole.MarkupLine($"[yellow]{T("No registered patients found.")}[/]");
+                return;
+            }
+
+            Patient patient = AnsiConsole.Prompt(
+                new SelectionPrompt<Patient>()
+                    .Title($"[cyan]{T("Select a patient:")}[/]")
+                    .PageSize(10)
+                    .UseConverter(p => Markup.Escape($"{p.Id} | {p.FullName} | {p.Email}"))
+                    .AddChoices(patients));
+
+            Doctor_ENUMS specialty = AnsiConsole.Prompt(
+                new SelectionPrompt<Doctor_ENUMS>()
+                    .Title($"[cyan]{T("Select a specialty:")}[/]")
+                    .AddChoices(Enum.GetValues<Doctor_ENUMS>()));
+
+            int expertise = ConsoleUI.AskPositiveInt(T("Years of experience:"));
+
+            if (!AnsiConsole.Confirm(
+                $"{T("Change the role of this patient to doctor?")} [yellow]{Markup.Escape(patient.FullName)}[/]"))
+                return;
+
+            Doctor doctor = await StaffService.ChangeUserRoleAsync(patient, specialty, expertise, patients, doctors);
+
+            Logger.Log($"Admin changed patient {patient.Id} to doctor {doctor.Id}");
+            ConsoleUI.ShowSuccess($"{T("New doctor added:")} {doctor.FullName} (ID {doctor.Id})");
         }
 
         private static void SearchPatients(List<Patient> patients)

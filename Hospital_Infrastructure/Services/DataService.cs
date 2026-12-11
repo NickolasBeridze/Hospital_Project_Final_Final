@@ -5,11 +5,10 @@ using static Hospital_Project.Helpers.Localization;
 
 namespace Hospital_Project.Services
 {
-    // Keeps the same simple static methods the UI already uses,
-    // but the real work is done by the repositories.
+    
     public static class DataService
     {
-        // The UI sets this, so warnings from the libraries can be shown on the console.
+        
         public static Action<string>? OnWarning;
 
         private static readonly IPatientRepository patientRepository = new PatientRepository();
@@ -18,14 +17,14 @@ namespace Hospital_Project.Services
 
         internal static void Warn(string message) => OnWarning?.Invoke(message);
 
-        // keeps the damaged file as a copy, so the program can continue with empty data
+        
         internal static void HandleDamagedFile(string path)
         {
             File.Move(path, $"{path}.damaged-{DateTime.Now:yyyyMMdd_HHmmss}", true);
             Warn(T("A data file was damaged. A copy was saved and the program continues with empty data."));
         }
 
-        // ---------- patients ----------
+        
 
         public static Task<List<Patient>> LoadPatientsAsync()
             => patientRepository.GetAllAsync();
@@ -33,7 +32,13 @@ namespace Hospital_Project.Services
         public static Task SavePatientsAsync(List<Patient> patients)
             => patientRepository.SaveAllAsync(patients);
 
-        // ---------- doctor balances ----------
+        public static Task<List<Doctor>> LoadAddedDoctorsAsync()
+            => staffRepository.LoadAddedDoctorsAsync();
+
+        public static Task SaveAddedDoctorsAsync(List<Doctor> doctors)
+            => staffRepository.SaveAddedDoctorsAsync(doctors);
+
+        
 
         public static Task LoadDoctorBalancesAsync(List<Doctor> doctors)
             => staffRepository.LoadBalancesAsync(doctors);
@@ -41,7 +46,7 @@ namespace Hospital_Project.Services
         public static Task SaveDoctorBalancesAsync(List<Doctor> doctors)
             => staffRepository.SaveBalancesAsync(doctors);
 
-        // ---------- admin + doctor passwords ----------
+       
 
         public static Task LoadStaffPasswordsAsync(Admin admin, List<Doctor> doctors)
             => staffRepository.LoadPasswordsAsync(admin, doctors);
@@ -49,7 +54,7 @@ namespace Hospital_Project.Services
         public static Task SaveStaffPasswordsAsync(Admin admin, List<Doctor> doctors)
             => staffRepository.SavePasswordsAsync(admin, doctors);
 
-        // ---------- appointment history ----------
+        
 
         public static Task<List<Appointment>> LoadHistoryAsync()
             => historyRepository.GetAllAsync();
@@ -57,7 +62,7 @@ namespace Hospital_Project.Services
         public static Task AppendHistoryAsync(List<Appointment> newRecords)
             => historyRepository.AddRangeAsync(newRecords);
 
-        // ---------- backup ----------
+
 
         public static async Task<string> BackupAsync()
         {
@@ -68,6 +73,7 @@ namespace Hospital_Project.Services
                 FileService.PatientsPath,
                 FileService.DoctorsPath,
                 FileService.StaffPath,
+                FileService.AddedDoctorsPath,
                 FileService.HistoryPath
             ];
 

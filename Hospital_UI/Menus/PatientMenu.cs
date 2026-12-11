@@ -441,7 +441,6 @@ namespace Hospital_Project.Menus
                 .Select(a => AppointmentService.ToHistory(patient, a, a.Cost, true))
                 .ToList();
 
-            // remember the old state so everything can be undone if saving fails
             decimal amountToPay = patient.PendingBill;
             decimal oldBalance = patient.Balance;
             decimal oldConsultationTime = patient.Consultation_Time;

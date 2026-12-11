@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local mail credentials
+Hospital_Infrastructure/Data_Files/mail_password.txt

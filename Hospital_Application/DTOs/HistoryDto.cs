@@ -2,7 +2,6 @@ using Hospital_Project.Enums;
 
 namespace Hospital_Project.DTOs
 {
-    // One row of the appointment history table.
     public class HistoryDto
     {
         public string DoctorName { get; set; } = string.Empty;
